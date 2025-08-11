@@ -2,7 +2,7 @@
 
 
 import React, { useRef, useEffect, useState } from "react";
-import SpeedGauge, { GaugeHandle } from "./components/Gauge";
+import Gauge, { GaugeHandle } from "./components/Gauge";
 
 export default function Home() {
   const gaugeRef = useRef<GaugeHandle>(null);
@@ -17,7 +17,7 @@ export default function Home() {
 
   return (
     <main className="flex flex-col items-center p-10">
-      <SpeedGauge ref={gaugeRef} initialValue={50} pixelSize={400} />
+      <Gauge ref={gaugeRef} initialValue={50} pixelSize={400} />
       <button
         onClick={() => {
           if (gaugeRef.current) {

@@ -6,6 +6,8 @@ import { motion } from "framer-motion";
 export type GaugeHandle = {
     getValue: () => number;
     setValue: (newValue: number) => void;
+    decreaseValue: (amount: number) => void;
+    increaseValue: (amount: number) => void;
 };
 
 type GaugeProps = {
@@ -20,9 +22,11 @@ const toNextMultipleOf160 = (value: number) => {
     return Math.ceil(value / 160) * 160;
 }
 
-const SpeedGauge = forwardRef<GaugeHandle, GaugeProps>(
+
+const Gauge = forwardRef<GaugeHandle, GaugeProps>(
     ({ initialValue = 0, minValue = 0, maxValue = 1080, unit = "mph", pixelSize = 200 }, ref) => {
         const [value, setValue] = useState(initialValue);
+        
         // Expose methods to parent via ref
         useImperativeHandle(ref, () => ({
             getValue: () => value,
@@ -34,6 +38,7 @@ const SpeedGauge = forwardRef<GaugeHandle, GaugeProps>(
         }));
 
        
+
         const scaleMarksInDegrees = 5; // marks every 5 degrees
         const gaugeArc = 320; // full gauge arc in degrees
         const offSetArc = 20; // offset from 180 left and right
@@ -42,6 +47,8 @@ const SpeedGauge = forwardRef<GaugeHandle, GaugeProps>(
         maxValue = toNextMultipleOf160(maxValue); // round up max speed to next multiple of 160
         const percentage = (value / maxValue) * gaugeArc;
 
+       // const increaseValue = (amount: number) => setValue(s => Math.min(maxValue, s + amount))
+       // const decreaseValue = (amount: number) => setValue(s => Math.max(minValue, s - amount))
         return (
             <div className="flex flex-col items-center">
                 <div className="relative border-1 border-gray-300 rounded-lg overflow-hidden"
@@ -131,6 +138,6 @@ const SpeedGauge = forwardRef<GaugeHandle, GaugeProps>(
     }
 );
 
-SpeedGauge.displayName = "SpeedGauge";
+Gauge.displayName = "Gauge";
 
-export default SpeedGauge;
+export default Gauge;
